@@ -1,12 +1,14 @@
 # DSA
 
-Implementation of basic data structures and algorithms in C++.
+Implementation of basic data structures and algorithms in C++/Python.
 
 ## Algorithms
 
 ### Searching
 
-- [Linear Search](./algorithms/searching/linear_search.cpp)
+- Linear Search
+    * [C++ Implementation](./algorithms/searching/linear_search.cpp)
+    * [Python Implementation](./algorithms/searching/linear_search.py)
     * Time Complexity:
         + Best: O(1)
         + Average: O(n)
@@ -48,9 +50,17 @@ Implementation of basic data structures and algorithms in C++.
 - [Learn C++](https://www.learncpp.com/)
 - [Time & Space Complexities of Common Data Structures & Algorithms](https://www.bigocheatsheet.com/)
 
-## Compiling & Running Programs
+## Compiling/Running Programs
+
+### C++
 
 ```bash
 g++ -std=c++20 -O3 -Wall -Wextra -Wpedantic program.cpp -o program.out
 ./program.out <cli-arguments>
+```
+
+### Python
+
+```bash
+python3 program.py <cli-arguments>
 ```

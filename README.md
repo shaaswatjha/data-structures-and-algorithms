@@ -15,7 +15,9 @@ Implementation of basic data structures and algorithms in C++/Python.
         + Worst: O(n)
     * Space Complexity: O(1)
 
-- [Binary Search](./algorithms/searching/binary_search.cpp)
+- Binary Search
+    * [C++ Implementation](./algorithms/searching/binary_search.cpp)
+    * [Python Implementation](./algorithms/searching/binary_search.py)
     * Time Complexity:
         + Best: O(1)
         + Average: O(log n)

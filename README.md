@@ -2,6 +2,15 @@
 
 Implementation of basic data structures and algorithms in C++/Python.
 
+## Data Structures
+
+- [Stack](data_structures\linear\stack.py)
+    * Time Complexity:
+        + Insertion: O(1) Amortized
+        + Removal: O(1) Amortized
+        + Access Top Element: O(1)
+    * Space Complexity: O(n)
+
 ## Algorithms
 
 ### Searching

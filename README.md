@@ -11,6 +11,15 @@ Implementation of basic data structures and algorithms in C++/Python.
         + Access Top Element: O(1)
     * Space Complexity: O(n)
 
+- [Linked List](data_structures\linear\linked_list.py)
+    * Time Complexity:
+        + Insertion: O(1) at the beginning; O(n) elsewhere
+        + Deletion: O(1) at the beginning; O(n) elsewhere
+        + Update: O(1) at the beginning; O(n) elsewhere
+        + Access/Look-up: O(1) at the beginning; O(n) elsewhere
+        + Search: O(n)
+        + Traversal: O(n)
+
 ## Algorithms
 
 ### Searching
@@ -36,7 +45,9 @@ Implementation of basic data structures and algorithms in C++/Python.
 
 ### Sorting
 
-- [Bubble Sort](./algorithms/sorting/bubble_sort.cpp)
+- [Bubble Sort]
+    * [C++ Implementation](./algorithms/sorting/bubble_sort.cpp)
+    * [Python Implementation](./algorithms/sorting/bubble_sort.py)
     * Time Complexity:
         + Best: O(n) w/ early stopping, O(n²) otherwise
         + Average: O(n²)

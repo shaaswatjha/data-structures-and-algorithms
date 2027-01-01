@@ -1,45 +1,51 @@
 #include <iostream>
-#include <optional>
 #include <sstream>
 #include <vector>
 
-void merge(std::vector<int> subarr, int left, int mid, int right) {
-    std::vector<int> temp;
+std::vector<int> merge(const std::vector<int>& left, const std::vector<int>& right) {
+    std::vector<int> result;
 
-    int i = left;       // start of left half
-    int j = mid + 1;    // start of right half
+    size_t i = 0, j = 0;
+    size_t l = left.size(), r = right.size();
 
-    while ((i <= mid) && (j <= right)) {
-        if (subarr[i] <= subarr[j]) {
-            temp.push_back(subarr[i]);
+    while ((i < l) && (j < r)) {
+        if (left[i] <= right[j]) {
+            result.push_back(left[i]);
             ++i;
         } else {
-            temp.push_back(subarr[j]);
+            result.push_back(right[j]);
             ++j;
         }
     }
 
-    while (i <= mid) {
-        temp.push_back(subarr[i]);
+    while (i < l) {
+        result.push_back(left[i]);
         ++i;
     }
 
-    while (j <= mid) {
-        temp.push_back(subarr[j]);
+    while (j < r) {
+        result.push_back(right[j]);
         ++j;
     }
 
-    for (size_t k = 0; k <= temp.size(); ++k) {
-        subarr[left + k] = temp[k];
+    return result;
+}
+
+std::vector<int> mergeSort(const std::vector<int>& arr,
+                           size_t left, size_t right) {
+    if (right - left <= 1) {
+        return std::vector<int>(
+            arr.begin() + left,
+            arr.begin() + right
+        );
     }
-}
 
-void mergeSortIterative(std::vector<int>& arr) {
-    return;
-}
+    size_t mid = left + (right - left) / 2;
 
-void mergeSortRecursive(std::vector<int>& arr) {
-    return;
+    std::vector<int> leftArr = mergeSort(arr, left, mid);
+    std::vector<int> rightArr = mergeSort(arr, mid, right);
+
+    return merge(leftArr, rightArr);
 }
 
 int main(int argc, char* argv[]) {
@@ -55,28 +61,19 @@ int main(int argc, char* argv[]) {
     while (convertArr >> value) {
         arr.push_back(value);
     }
-    std::vector<int> arr_02 = arr;
 
-    mergeSortIterative(arr);
+    arr = mergeSort(arr, 0, arr.size());
 
-    std::cout << "Array sorted using iterative merge sort: ";
+    std::cout << "Array sorted using merge sort: ";
+
     for (size_t i = 0; i < arr.size(); ++i) {
         std::cout << arr[i];
+
         if (i != arr.size() - 1) {
             std::cout << " ";
         }
     }
-    std::cout << "\n";
 
-    mergeSortRecursive(arr_02);
-
-    std::cout << "Array sorted using recursive merge sort: ";
-    for (size_t i = 0; i < arr.size(); ++i) {
-        std::cout << arr[i];
-        if (i != arr.size() - 1) {
-            std::cout << " ";
-        }
-    }
     std::cout << "\n";
 
     return 0;
